@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELO - Seja Voluntário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* MANTIDO TODO O SEU CSS ORIGINAL */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+        body { background: linear-gradient(135deg, #edf6ff, #d9ecff ); min-height: 100vh; padding: 40px; display: flex; justify-content: center; align-items: center; transition: background-color 0.3s, color 0.3s; }
+        .container { width: 100%; max-width: 1100px; background: white; border-radius: 30px; overflow: hidden; display: flex; box-shadow: 0 20px 40px rgba(0,0,0,.12); min-height: 650px; }
+        .esquerda { width: 38%; background: #0b5ed7; color: white; padding: 50px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+        .logo { font-size: 55px; font-weight: 900; margin-bottom: 15px; cursor: pointer; }
+        .esquerda h1 { font-size: 36px; margin-bottom: 18px; font-weight: 800; cursor: pointer; }
+        .esquerda p { font-size: 17px; line-height: 1.7; opacity: .95; margin-bottom: 30px; cursor: pointer; }
+        .btn-voltar { background: white; color: #0b5ed7; text-decoration: none; padding: 14px 35px; border-radius: 50px; font-weight: 800; font-size: 16px; text-align: center; transition: .3s; display: inline-block; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .btn-voltar:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+        .direita { width: 62%; padding: 45px; background: #ffffff; overflow-y: auto; max-height: 700px; }
+        .direita h2 { color: #0b5ed7; margin-bottom: 30px; font-size: 28px; font-weight: 800; cursor: pointer; }
+        .lista-vazia-texto { color: #6b7280; font-size: 1.1rem; line-height: 1.6; margin-top: 20px; cursor: pointer; }
+        .chamados-container { margin-top: 20px; }
+        .card { background: #f8faff; padding: 25px; margin-bottom: 22px; border-radius: 20px; border: 2px solid #e2ecf8; box-shadow: 0 4px 10px rgba(0,0,0,0.02); transition: transform 0.2s, box-shadow 0.2s; text-align: left; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11, 94, 215, 0.08); }
+        .card h3 { margin: 0 0 15px 0; color: #1e293b; font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .info { margin: 12px 0; color: #334155; font-size: 1.05rem; display: block; cursor: pointer; }
+        .info strong { color: #1e293b; font-weight: 700; display: block; margin-bottom: 4px; }
+        .info-valor { display: block; margin-left: 0; color: #334155; word-wrap: break-word; }
+        .prioridade-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 1rem; margin-top: 4px; }
+        .prioridade-baixa { background-color: #dcfce7; color: #166534; }
+        .prioridade-media { background-color: #fef3c7; color: #92400e; }
+        .prioridade-urgente { background-color: #fee2e2; color: #991b1b; }
+        .btn-aceitar { background-color: #0b5ed7; color: white; border: none; padding: 16px; width: 100%; border-radius: 15px; cursor: pointer; font-weight: 800; font-size: 16px; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.2); transition: background-color 0.2s, transform 0.2s; }
+        .btn-aceitar:hover { background-color: #0a58ca; transform: translateY(-2px); }
+        .menu-acessibilidade { position: fixed; right: 25px; top: 40px; display: flex; flex-direction: column; gap: 8px; z-index: 999; }
+        .btn-acessivel { background-color: #0b5ed7; color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 1rem; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: background-color 0.2s, transform 0.1s; }
+        .btn-acessivel:hover { background-color: #0a58ca; transform: scale(1.05); }
+        .btn-acessivel.ativo { background-color: #10b981; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 45px; border-radius: 30px; width: 90%; max-width: 520px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.15); animation: surgir 0.3s ease-out; }
+        @keyframes surgir { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-icone { font-size: 3.5rem; margin-bottom: 15px; display: block; cursor: pointer; }
+        .modal-content h3 { color: #0b5ed7; font-size: 2rem; margin: 0 0 15px 0; font-weight: 800; cursor: pointer; }
+        .modal-content p { color: #334155; font-size: 1.1rem; margin: 10px 0; cursor: pointer; }
+        .combinado-box { text-align: left; background-color: #f8faff; border-left: 4px solid #0b5ed7; padding: 15px; margin: 25px 0; border-radius: 4px 12px 12px 4px; cursor: pointer; }
+        .combinado-title { font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; cursor: pointer; }
+        .combinado-text { color: #64748b; font-style: italic; cursor: pointer; }
+        .btn-modal-verde { background-color: #10b981; color: white; padding: 16px; text-decoration: none; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 1.1rem; margin-bottom: 12px; transition: background-color 0.2s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); cursor: pointer; }
+        .btn-modal-verde:hover { background-color: #059669; }
+        .btn-modal-azul { background-color: #0b5ed7; color: white; border: none; padding: 16px; border-radius: 15px; display: block; width: 100%; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: background-color 0.2s; }
+        .btn-modal-azul:hover { background-color: #0a58ca; }
+        .alto-contraste { background-color: #121212 !important; color: #ffffff !important; }
+        .alto-contraste .container { background: #121212 !important; border: 2px solid #ffff00; }
+        .alto-contraste .esquerda { background: #000000 !important; border-right: 2px solid #ffff00; }
+        .alto-contraste .direita { background: #121212 !important; }
+        .alto-contraste .direita h2 { color: #ffff00 !important; }
+        .alto-contraste .card { background-color: #1e1e1e !important; border: 2px solid #ffff00 !important; color: #ffffff !important; }
+        .alto-contraste .card h3 { color: #ffff00 !important; }
+        .alto-contraste .info { color: #e0e0e0 !important; }
+        .alto-contraste .info strong { color: #ffff00 !important; }
+        .alto-contraste .info-valor { color: #e0e0e0 !important; }
+        .alto-contraste .lista-vazia-texto { color: #e0e0e0 !important; }
+        .alto-contraste .modal-content { background-color: #1e1e1e !important; border: 3px solid #ffff00 !important; color: #ffffff !important; }
+        .alto-contraste .modal-content h3 { color: #ffff00 !important; }
+        .alto-contraste .combinado-box { background-color: #2d2d2d !important; border-left-color: #ffff00 !important; }
+        .alto-contraste .combinado-title { color: #ffff00 !important; }
+        .alto-contraste .combinado-text { color: #ffffff !important; }
+        .fonte-grande { font-size: 1.35rem !important; }
+        .fonte-grande .esquerda h1 { font-size: 3.5rem; }
+        .fonte-grande .direita h2 { font-size: 2.2rem; }
+        .fonte-grande .card h3 { font-size: 1.7rem; }
+        .fonte-grande .card { padding: 30px; }
+        .fonte-grande .info { font-size: 1.25rem !important; margin: 15px 0 !important; }
+        .fonte-grande .info strong { font-size: 1.3rem !important; }
+        .fonte-grande .info-valor { font-size: 1.2rem !important; }
+        .fonte-grande .btn-aceitar { font-size: 1.1rem !important; padding: 20px !important; }
+    </style>
+</head>
+<body onload="inicializar()">
+
+<div class="container">
+    <div class="esquerda">
+        <div class="logo" data-leitura="ELO">ELO</div>
+        <h1 data-leitura="Seja Voluntário">Seja Voluntário</h1>
+        <p data-leitura="Analise a descrição de cada pedido ao lado e ajude um estudante. Seu conhecimento, tempo ou incentivo podem ser o combustível que faltava para alguém continuar transformando o mundo através do aprendizado. Faça a diferença hoje!">Analise a descrição de cada pedido ao lado e ajude um estudante. Seu conhecimento, tempo ou incentivo podem ser o combustível que faltava para alguém continuar transformando o mundo através do aprendizado. Faça a diferença hoje!</p>
+        <button class="btn-voltar" onclick="window.location.href='/'" data-leitura="Botão Voltar">⬅ Voltar</button>
+    </div>
+
+    <div class="direita" id="conteudo-principal">
+        <h2 data-leitura="Pedidos de Ajuda Disponíveis">Pedidos de Ajuda Disponíveis</h2>
+        
+        <div id="texto-lista-vazia" class="lista-vazia-texto" data-leitura="No momento, todos os pedidos foram atendidos! Obrigado por contribuir para a educação.">
+            No momento, todos os pedidos foram atendidos! Obrigado por contribuir para a educação.💙🤝
+        </div>
+
+        <div class="chamados-container" id="container-cards">
+            {% for p in pedidos %}
+            <div class="card" id="card-{{ p.id }}">
+                <h3 data-leitura="Estudante: {{ p.nome }}">👤 {{ p.nome }}</h3>
+                
+                <div class="info" data-leitura="Tipo de deficiência: {{ p.tipo_deficiencia }}"> 
+                    <strong>♿ Tipo de deficiência:</strong>
+                    <span class="info-valor">{{ p.tipo_deficiencia }}</span>
+                </div>
+                
+                <div class="info" data-leitura="Tipo de ajuda: {{ p.tipo_ajuda }}"> 
+                    <strong>Tipo de ajuda:</strong>
+                    <span class="info-valor">{{ p.tipo_ajuda }}</span>
+                </div>
+                
+                <!-- CORREÇÃO 1: Adicionado data-leitura dinâmico para a prioridade -->
+                <div class="info" data-leitura="Prioridade: {{ p.prioridade }}"> 
+                    <strong>Prioridade:</strong>
+                    <span class="info-valor">
+                        {% if p.prioridade == 'Baixa' %}
+                            <span class="prioridade-badge prioridade-baixa">🟢 Baixa</span>
+                        {% elif p.prioridade == 'Média' %}
+                            <span class="prioridade-badge prioridade-media">🟡 Média</span>
+                        {% else %}
+                            <span class="prioridade-badge prioridade-urgente">🔴 Urgente</span>
+                        {% endif %}
+                    </span>
+                </div>
+
+                <!-- CORREÇÃO 2: Adicionado o status Aguardando Voluntário -->
+                <div class="info" data-leitura="Status: Aguardando Voluntário"> 
+                    <strong>Status:</strong>
+                    <span class="info-valor" style="color: #0b5ed7; font-weight: bold;">⏳ Aguardando Voluntário</span>
+                </div>
+                
+                <div class="info" data-leitura="Descrição do Pedido: {{ p.caixa_conversa }}"> 
+                    <strong>Descrição do Pedido:</strong>
+                    <span class="info-valor">{{ p.caixa_conversa }}</span>
+                </div>
+                
+                <button class="btn-aceitar" 
+                        data-leitura="Botão Aceitar Chamado e Entrar em Contato"
+                        onclick="aceitarEObterDados(this)"
+                        data-nome="{{ p.nome }}"
+                        data-ajuda="{{ p.tipo_ajuda }}"
+                        data-desc="{{ p.caixa_conversa }}"
+                        data-tel="{{ p.telefone }}"
+                        data-id="{{ p.id }}">
+                    🤝 Aceitar Chamado e Entrar em Contato
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="menu-acessibilidade">
+    <button class="btn-acessivel" onclick="mudarZoom()" title="Aumentar Fonte">A+</button>
+    <button class="btn-acessivel" onclick="mudarZoom(true)" title="Restaurar Fonte">A-</button>
+    <button class="btn-acessivel" onclick="toggleContraste()" title="Alternar Contraste">◐</button>
+    <button class="btn-acessivel" id="btn-leitor-hover" onclick="toggleLeitorHover()" title="Ativar Leitura ao Passar o Mouse">🖱️🔊</button>
+</div>
+
+<div class="modal-overlay" id="modal-container">
+    <div class="modal-content">
+        <span class="modal-icone" data-leitura="Ícone de sucesso">🤝</span>
+        <h3 data-leitura="Chamado Vinculado">Chamado Vinculado!</h3>
+        <p id="modal-msg-apoio" data-leitura="">Você aceitou apoiar um aluno.</p>
+        <div class="combinado-box">
+            <div class="combinado-title" data-leitura="Combinado na descrição">📌 Combinado na descrição:</div>
+            <div class="combinado-text" id="modal-msg-desc" data-leitura="">detalhes do pedido</div>
+        </div>
+        <a id="modal-link-wpp" href="#" target="_blank" class="btn-modal-verde" data-leitura="Botão Entrar em Contato com o Estudante pelo WhatsApp">💬 Entrar em Contato com o Estudante</a>
+        <button onclick="fecharModal()" class="btn-modal-azul" data-leitura="Botão Voltar para a lista de pedidos">Voltar para a lista</button>
+    </div>
+</div>
+
+<script>
+    let leitorHoverAtivo = false;
+    let ultimaFalaTexto = "";
+
+    function inicializar() {
+        verificarCards();
+        configurarLeituraHover();
+    }
+
+    function verificarCards() {
+        const container = document.getElementById('container-cards');
+        const textoVazio = document.getElementById('texto-lista-vazia');
+        const cardsVisiveis = Array.from(container.querySelectorAll('.card')).filter(c => c.style.display !== 'none');
+        
+        if (cardsVisiveis.length === 0) {
+            textoVazio.style.display = 'block';
+        } else {
+            textoVazio.style.display = 'none';
+        }
+    }
+
+    // CORREÇÃO 3: Atualiza o texto falado imediatamente E as tags para leitura ao passar o mouse na nova janela (modal)
+    function aceitarEObterDados(botao) {
+        const nome = botao.getAttribute('data-nome');
+        const tipoAjuda = botao.getAttribute('data-ajuda');
+        const descricao = botao.getAttribute('data-desc');
+        const telefone = botao.getAttribute('data-tel');
+        const id = botao.getAttribute('data-id');
+
+        const textoApoio = `Você aceitou apoiar ${nome} no chamado de ${tipoAjuda}.`;
+        const textoDescricao = `"${descricao}"`;
+
+        // Altera o texto visual do modal
+        document.getElementById('modal-msg-apoio').innerText = textoApoio;
+        document.getElementById('modal-msg-desc').innerText = textoDescricao;
+        
+        // Altera dinamicamente o atributo de leitura por mouse para a nova aba/modal funcionar
+        document.getElementById('modal-msg-apoio').setAttribute('data-leitura', textoApoio);
+        document.getElementById('modal-msg-desc').setAttribute('data-leitura', `Descrição do pedido: ${textoDescricao}`);
+        
+        // MENSAGEM AUTOMÁTICA DO WHATSAPP
+        const msgWpp = `Olá, ${nome}! Vi seu pedido no ELO para ajuda com ${tipoAjuda} e acabei de aceitar. Vamos conversar?`;
+        const numLimpo = telefone.replace(/\D/g, '');
+        document.getElementById('modal-link-wpp').href = `https://wa.me/55${numLimpo}?text=${encodeURIComponent(msgWpp)}`;
+        
+        document.getElementById('modal-container').style.display = 'flex';
+        
+        // Avisa o servidor (app.py) para mudar o status
+        fetch(`/aceitar/${id}`, { method: 'POST' });
+
+        botao.closest('.card').style.display = 'none';
+        verificarCards();
+        
+        // CORREÇÃO: O sistema agora lê a confirmação completa em voz alta assim que o modal abre!
+        const textoModalCompleto = `Chamado Vinculado! ${textoApoio} Descrição do pedido: ${textoDescricao}. Clique no botão verde para falar no WhatsApp.`;
+        falar(textoModalCompleto);
+    }
+
+    function fecharModal() {
+        document.getElementById('modal-container').style.display = 'none';
+        window.speechSynthesis.cancel();
+    }
+
+    function falar(texto) {
+        if (!texto) return;
+        window.speechSynthesis.cancel();
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = 'pt-BR';
+        fala.rate = 1.1;
+        window.speechSynthesis.speak(fala);
+    }
+
+    function toggleLeitorHover() {
+        leitorHoverAtivo = !leitorHoverAtivo;
+        const btn = document.getElementById('btn-leitor-hover');
+        if (leitorHoverAtivo) {
+            btn.classList.add('ativo');
+            falar("Leitura ao passar o mouse ativada.");
+        } else {
+            btn.classList.remove('ativo');
+            falar("Leitura ao passar o mouse desativada.");
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function configurarLeituraHover() {
+        // Usamos delegação de eventos para funcionar mesmo em elementos modificados via JS (como o modal)
+        document.body.addEventListener('mouseenter', (e) => {
+            if (!leitorHoverAtivo) return;
+            
+            const el = e.target.closest('[data-leitura]');
+            if (!el) return;
+            
+            const textoParaLer = el.getAttribute('data-leitura');
+            if (textoParaLer && textoParaLer !== ultimaFalaTexto) {
+                falar(textoParaLer);
+                ultimaFalaTexto = textoParaLer;
+            }
+        }, true);
+
+        document.body.addEventListener('mouseleave', (e) => {
+            const el = e.target.closest('[data-leitura]');
+            if (el) ultimaFalaTexto = "";
+        }, true);
+    }
+
+    function mudarZoom(reverter = false) {
+        if (reverter) document.body.classList.remove('fonte-grande');
+        else document.body.classList.add('fonte-grande');
+    }
+
+    function toggleContraste() {
+        document.body.classList.toggle('alto-contraste');
+    }
+</script>
+</body>
+</html>

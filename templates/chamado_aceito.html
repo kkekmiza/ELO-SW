@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELO - Chamado Aceito!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #edf6ff, #d9ecff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .sucesso-box {
+            background: white;
+            max-width: 550px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .icone {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        h2 {
+            color: #0b5ed7;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: 900;
+        }
+        p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .info-encontro {
+            background: #f0f5ff;
+            border-left: 5px solid #0b5ed7;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .btn-mensagem {
+            display: block;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+        .btn-mensagem:hover {
+            background: #20ba59;
+            transform: scale(1.02);
+        }
+        .btn-voltar {
+            display: block;
+            background: #0b5ed7;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .btn-voltar:hover {
+            background: #0a58ca;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+<div class="sucesso-box">
+    <div class="icone">🤝</div>
+    <h2>Chamado Vinculado!</h2>
+    <p>Você aceitou apoiar <strong>{{ pedido.nome }}</strong> no chamado de <strong>{{ pedido.tipo_ajuda }}</strong>.</p>
+    
+    <div class="info-encontro">
+        <strong>📍 Necessidade descrita pelo aluno:</strong><br>
+        "{{ pedido.caixa_conversa }}"
+    </div>
+
+    <!-- CORRIGIDO: ENVIANDO DIRETAMENTE PARA O NUMERO DO ALUNO -->
+    <a href="https://api.whatsapp.com/send?phone=55{{ pedido.telefone }}&text=Olá, {{ pedido.nome }}! Vi seu pedido no ELO para ajuda com {{ pedido.tipo_ajuda }} e acabei de aceitar. Vamos conversar?" target="_blank" class="btn-mensagem">
+        💬 Abrir WhatsApp de {{ pedido.nome }}
+    </a>
+
+    <a href="/voluntario" class="btn-voltar">Voltar para a lista</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELO - Solicitação Enviada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #edf6ff, #d9ecff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .sucesso-container {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            padding: 45px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .icone {
+            font-size: 65px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        h2 {
+            color: #0b5ed7;
+            margin-bottom: 15px;
+            font-size: 32px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        .btn-entendido {
+            display: block;
+            background: #0b5ed7;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 800;
+            transition: .3s;
+            box-shadow: 0 4px 10px rgba(11,94,215,0.2);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-entendido:hover {
+            transform: scale(1.03);
+            background: #0a58ca;
+            box-shadow: 0 10px 25px rgba(11,94,215,0.35);
+        }
+
+        /* Menu Lateral de Acessibilidade */
+        .menu-acessibilidade { 
+            position: fixed; 
+            right: 25px; 
+            top: 40px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            z-index: 999;
+        }
+        .btn-acessivel { 
+            background-color: #0b5ed7; 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 1rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn-acessivel:hover { background-color: #0a58ca; transform: scale(1.05); }
+        .btn-acessivel.ativo { background-color: #10b981; }
+
+        /* Acessibilidade */
+        .alto-contraste { background-color: #121212 !important; color: #ffffff !important; }
+        .alto-contraste .sucesso-container { background: #121212 !important; border: 3px solid #ffff00; }
+        .alto-contraste h2 { color: #ffff00 !important; }
+        .alto-contraste p { color: #e0e0e0 !important; }
+        .alto-contraste .btn-entendido { background-color: #ffff00 !important; color: #000000 !important; border: 2px solid #ffff00; }
+        
+        .fonte-grande { font-size: 1.35rem !important; }
+        .fonte-grande h2 { font-size: 2.5rem !important; }
+        .fonte-grande p { font-size: 1.3rem !important; }
+        .fonte-grande .btn-entendido { font-size: 1.2rem !important; padding: 20px !important; }
+    </style>
+</head>
+<body onload="inicializar()">
+
+<div class="sucesso-container">
+    <div class="icone" data-leitura="Ícone de sucesso">✨</div>
+    <h2 data-leitura="Solicitação Feita!">Solicitação Feita!</h2>
+    <p id="mensagem-sucesso" data-leitura="Obrigado. Seu pedido de apoio educacional foi cadastrado e já está visível para os nossos voluntários.">Obrigado, <strong>{{ nome }}</strong>. Seu pedido de apoio educacional foi cadastrado e já está visível para os nossos voluntários.</p>
+    
+    <a href="/" class="btn-entendido" data-leitura="Botão Entendido, voltar ao início">
+        Entendido, voltar ao início
+    </a>
+</div>
+
+<!-- Menu Lateral de Acessibilidade -->
+<div class="menu-acessibilidade">
+    <button class="btn-acessivel" onclick="mudarZoom()" title="Aumentar Fonte">A+</button>
+    <button class="btn-acessivel" onclick="mudarZoom(true)" title="Restaurar Fonte">A-</button>
+    <button class="btn-acessivel" onclick="toggleContraste()" title="Alternar Contraste">◐</button>
+    <button class="btn-acessivel" id="btn-leitor-hover" onclick="toggleLeitorHover()" title="Ativar Leitura ao Passar o Mouse">🖱️🔊</button>
+</div>
+
+<script>
+    let leitorHoverAtivo = false;
+    let ultimaFalaTexto = "";
+
+    function inicializar() {
+        configurarLeituraHover();
+        // Lê automaticamente a mensagem de sucesso ao carregar a página
+        lerMensagemSucesso();
+    }
+
+    // --- FUNÇÕES DE VOZ E ACESSIBILIDADE ---
+
+    function falar(texto) {
+        if (!texto) return;
+        window.speechSynthesis.cancel();
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = 'pt-BR';
+        fala.rate = 1.1;
+        window.speechSynthesis.speak(fala);
+    }
+
+    function lerMensagemSucesso() {
+        // Lê automaticamente a mensagem de sucesso
+        const titulo = document.querySelector('h2').innerText;
+        const mensagem = document.getElementById('mensagem-sucesso').innerText;
+        const textoCompleto = `${titulo}. ${mensagem}`;
+        falar(textoCompleto);
+    }
+
+    function toggleLeitorHover() {
+        leitorHoverAtivo = !leitorHoverAtivo;
+        const btn = document.getElementById('btn-leitor-hover');
+        if (leitorHoverAtivo) {
+            btn.classList.add('ativo');
+            falar("Leitura ao passar o mouse ativada.");
+        } else {
+            btn.classList.remove('ativo');
+            falar("Leitura ao passar o mouse desativada.");
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function configurarLeituraHover() {
+        // Seleciona todos os elementos com data-leitura
+        const elementos = document.querySelectorAll('[data-leitura]');
+        
+        elementos.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (!leitorHoverAtivo) return;
+                
+                const textoParaLer = el.getAttribute('data-leitura');
+                
+                // Lê apenas se o texto mudou
+                if (textoParaLer && textoParaLer !== ultimaFalaTexto) {
+                    falar(textoParaLer);
+                    ultimaFalaTexto = textoParaLer;
+                }
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                ultimaFalaTexto = "";
+            });
+        });
+    }
+
+    function mudarZoom(reverter = false) {
+        if (reverter) document.body.classList.remove('fonte-grande');
+        else document.body.classList.add('fonte-grande');
+    }
+
+    function toggleContraste() {
+        document.body.classList.toggle('alto-contraste');
+    }
+</script>
+
+</body>
+</html>

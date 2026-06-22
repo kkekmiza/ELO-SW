@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELO - Solicitar Ajuda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #edf6ff, #d9ecff);
+            min-height: 100vh;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 40px rgba(0,0,0,.12);
+            min-height: 650px;
+        }
+
+        .esquerda {
+            width: 38%;
+            background: #0b5ed7;
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-size: 55px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .esquerda h1 {
+            font-size: 36px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .esquerda p {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: .95;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .btn-voltar {
+            background: white;
+            color: #0b5ed7;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            transition: .3s;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .btn-voltar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .direita {
+            width: 62%;
+            padding: 45px;
+            background: #ffffff;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .direita h2 {
+            color: #0b5ed7;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* ESTILIZAÇÃO DOS CAMPOS DO FORMULÁRIO */
+        .campo {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .campo label {
+            display: block;
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .campo input, .campo select, .campo textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2ecf8;
+            background: #f8faff;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #334155;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: #0b5ed7;
+            background: white;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.08);
+        }
+
+        .campo textarea {
+            resize: vertical;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: #0b5ed7;
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.2);
+        }
+
+        .btn-enviar:hover {
+            background: #0a58ca;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(11, 94, 215, 0.3);
+        }
+
+        /* Menu Lateral de Acessibilidade */
+        .menu-acessibilidade { 
+            position: fixed; 
+            right: 25px; 
+            top: 40px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            z-index: 999;
+        }
+        .btn-acessivel { 
+            background-color: #0b5ed7; 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 1rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn-acessivel:hover { background-color: #0a58ca; transform: scale(1.05); }
+        .btn-acessivel.ativo { background-color: #10b981; }
+
+        /* Acessibilidade */
+        .alto-contraste { background-color: #121212 !important; color: #ffffff !important; }
+        .alto-contraste .container { background: #121212 !important; border: 2px solid #ffff00; }
+        .alto-contraste .esquerda { background: #000000 !important; border-right: 2px solid #ffff00; }
+        .alto-contraste .direita { background: #121212 !important; }
+        .alto-contraste .direita h2 { color: #ffff00 !important; }
+        .alto-contraste .campo label { color: #ffff00 !important; }
+        .alto-contraste .campo input, 
+        .alto-contraste .campo select, 
+        .alto-contraste .campo textarea { 
+            background-color: #1e1e1e !important; 
+            border: 2px solid #ffff00 !important; 
+            color: #ffffff !important; 
+        }
+        .alto-contraste .btn-enviar { background-color: #ffff00 !important; color: #000000 !important; }
+        
+        .fonte-grande { font-size: 1.35rem !important; }
+        .fonte-grande .esquerda h1 { font-size: 3.5rem; }
+        .fonte-grande .direita h2 { font-size: 2.2rem; }
+        .fonte-grande .campo label { font-size: 1.2rem !important; }
+        .fonte-grande .campo input, 
+        .fonte-grande .campo select, 
+        .fonte-grande .campo textarea { 
+            font-size: 1.1rem !important; 
+            padding: 18px !important; 
+        }
+        .fonte-grande .btn-enviar { font-size: 1.2rem !important; padding: 20px !important; }
+    </style>
+</head>
+<body onload="inicializar()">
+
+<div class="container">
+
+    <!-- LADO ESQUERDO COM A IDENTIDADE VISUAL -->
+    <div class="esquerda">
+        <div class="logo" data-leitura="ELO">ELO</div>
+        <h1 data-leitura="Pedir Apoio">Pedir Apoio</h1>
+        <p data-leitura="Preencha os dados ao lado para encontrar um voluntário pronto para te ajudar nos seus estudos.">Preencha os dados ao lado para encontrar um voluntário pronto para te ajudar nos seus estudos.</p>
+        <a href="/" class="btn-voltar" data-leitura="Botão Voltar">⬅ Voltar</a>
+    </div>
+
+    <!-- LADO DIREITO COM O FORMULÁRIO COMPLETO -->
+    <div class="direita" id="conteudo-principal">
+        <h2 data-leitura="O que você precisa hoje?">O que você precisa hoje?</h2>
+
+        <form action="/ajuda" method="POST">
+            
+            <!-- Campo: Nome -->
+            <div class="campo">
+                <label for="nome" data-leitura="Seu Nome Completo">👤 Seu Nome Completo:</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome..." required data-leitura="Campo de entrada: Seu Nome Completo" data-tipo="nome">
+            </div>
+
+            <!-- NOVO CAMPO: WhatsApp / Telefone -->
+            <div class="campo">
+                <label for="telefone" data-leitura="Seu WhatsApp ou Telefone com DDD">📞 Seu WhatsApp / Telefone (com DDD):</label>
+                <input type="number" id="telefone" name="telefone" placeholder="Ex: 11999998888 (Apenas números)" required data-leitura="Campo de entrada: Seu WhatsApp ou Telefone" data-tipo="telefone">
+            </div>
+
+            <!-- Campo: Tipo de Deficiência -->
+            <div class="campo">
+                <label for="tipo_deficiencia" data-leitura="Tipo de Deficiência, se houver">♿ Tipo de Deficiência (Se houver):</label>
+                <select id="tipo_deficiencia" name="tipo_deficiencia" data-leitura="Seleção: Tipo de Deficiência. Opções: Prefiro não informar, Visual, Auditiva, Motora, Cognitiva leve, Múltipla" data-tipo="select">
+                    <option value="Prefiro não informar">Prefiro não informar</option>
+                    <option value="Visual">Visual</option>
+                    <option value="Auditiva">Auditiva</option>
+                    <option value="Motora">Motora</option>
+                    <option value="Cognitiva leve">Cognitiva leve</option>
+                    <option value="Múltipla">Múltipla</option>
+                </select>
+            </div>
+
+            <!-- Campo: Tipo de Ajuda -->
+            <div class="campo">
+                <label for="tipo_ajuda" data-leitura="Qual tipo de ajuda você precisa?">Qual tipo de ajuda você precisa?</label>
+                <select id="tipo_ajuda" name="tipo_ajuda" data-leitura="Seleção: Tipo de Ajuda. Opções: Leitura de textos, Escrita ou Transcrição, Reforço escolar ou Explicação, Uso de celular ou computador" data-tipo="select">
+                    <option value="Leitura de textos">Leitura de textos</option>
+                    <option value="Escrita / Transcrição">Escrita / Transcrição</option>
+                    <option value="Reforço escolar / Explicação">Reforço escolar / Explicação</option>
+                    <option value="Uso de celular/computador">Uso de celular/computador</option>
+                </select>
+            </div>
+
+            <!-- Campo: Prioridade -->
+            <div class="campo">
+                <label for="prioridade" data-leitura="Qual a prioridade do pedido?">Qual a prioridade do pedido?</label>
+                <select id="prioridade" name="prioridade" data-leitura="Seleção: Prioridade. Opções: Baixa - pode ser nos próximos dias, Média - para essa semana, Urgente - para hoje ou agora" data-tipo="select">
+                    <option value="Baixa">Baixa 🟢 (Pode ser nos próximos dias)</option>
+                    <option value="Média">Média 🟡 (Para essa semana)</option>
+                    <option value="Urgente">Urgente 🔴 (Para hoje ou agora)</option>
+                </select>
+            </div>
+
+            <!-- TEXTO ATUALIZADO: Caixa de Conversa / Descrição Livre -->
+            <div class="campo">
+                <label for="caixa_conversa" data-leitura="O que você precisa ou onde prefere o suporte?">O que você precisa ou onde prefere o suporte?</label>
+                <textarea id="caixa_conversa" name="caixa_conversa" rows="3" 
+                    placeholder="Ex: Preciso de ajuda para ler um artigo às 18h na sala 5, ou prefiro chamada de vídeo/mensagem pelo celular mesmo..." required data-leitura="Campo de texto: Descreva o que você precisa ou onde prefere o suporte" data-tipo="textarea"></textarea>
+            </div>
+
+            <!-- Botão de Enviar -->
+            <button type="submit" class="btn-enviar" data-leitura="Botão Enviar Solicitação">🚀 Enviar Solicitação</button>
+
+        </form>
+    </div>
+
+</div>
+
+<!-- Menu Lateral de Acessibilidade -->
+<div class="menu-acessibilidade">
+    <button class="btn-acessivel" onclick="mudarZoom()" title="Aumentar Fonte">A+</button>
+    <button class="btn-acessivel" onclick="mudarZoom(true)" title="Restaurar Fonte">A-</button>
+    <button class="btn-acessivel" onclick="toggleContraste()" title="Alternar Contraste">◐</button>
+    <button class="btn-acessivel" id="btn-leitor-hover" onclick="toggleLeitorHover()" title="Ativar Leitura ao Passar o Mouse">🖱️🔊</button>
+</div>
+
+<script>
+    let leitorHoverAtivo = false;
+    let ultimaFalaTexto = "";
+
+    function inicializar() {
+        configurarLeituraHover();
+        configurarLeituraInputs();
+    }
+
+    // --- FUNÇÕES DE VOZ E ACESSIBILIDADE ---
+
+    function falar(texto) {
+        if (!texto) return;
+        window.speechSynthesis.cancel();
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = 'pt-BR';
+        fala.rate = 1.1;
+        window.speechSynthesis.speak(fala);
+    }
+
+    function toggleLeitorHover() {
+        leitorHoverAtivo = !leitorHoverAtivo;
+        const btn = document.getElementById('btn-leitor-hover');
+        if (leitorHoverAtivo) {
+            btn.classList.add('ativo');
+            falar("Leitura ao passar o mouse ativada.");
+        } else {
+            btn.classList.remove('ativo');
+            falar("Leitura ao passar o mouse desativada.");
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function configurarLeituraHover() {
+        // Seleciona todos os elementos com data-leitura
+        const elementos = document.querySelectorAll('[data-leitura]');
+        
+        elementos.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (!leitorHoverAtivo) return;
+                
+                const textoParaLer = el.getAttribute('data-leitura');
+                
+                // Lê apenas se o texto mudou
+                if (textoParaLer && textoParaLer !== ultimaFalaTexto) {
+                    falar(textoParaLer);
+                    ultimaFalaTexto = textoParaLer;
+                }
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                ultimaFalaTexto = "";
+            });
+        });
+    }
+
+    function configurarLeituraInputs() {
+        // Seleciona todos os inputs, textareas e selects
+        const inputs = document.querySelectorAll('input, textarea, select');
+        
+        inputs.forEach(input => {
+            // Ao focar no campo, lê a etiqueta
+            input.addEventListener('focus', () => {
+                if (leitorHoverAtivo) {
+                    const label = input.parentElement.querySelector('label');
+                    if (label) {
+                        falar(label.innerText);
+                    }
+                }
+            });
+
+            // Ao digitar ou mudar, lê o conteúdo
+            input.addEventListener('input', () => {
+                if (leitorHoverAtivo && input.value) {
+                    const tipo = input.getAttribute('data-tipo');
+                    let textoParaLer = "";
+                    
+                    if (tipo === 'textarea') {
+                        textoParaLer = `Descrição: ${input.value}`;
+                    } else if (tipo === 'nome') {
+                        textoParaLer = `Nome: ${input.value}`;
+                    } else if (tipo === 'telefone') {
+                        textoParaLer = `Telefone: ${input.value}`;
+                    } else if (tipo === 'select') {
+                        textoParaLer = `Selecionado: ${input.options[input.selectedIndex].text}`;
+                    }
+                    
+                    // Lê a cada mudança significativa (a cada 3 caracteres ou seleção)
+                    if (textoParaLer) {
+                        falar(textoParaLer);
+                    }
+                }
+            });
+
+            // Ao mudar seleção em select
+            input.addEventListener('change', () => {
+                if (leitorHoverAtivo && input.tagName === 'SELECT') {
+                    falar(`Selecionado: ${input.options[input.selectedIndex].text}`);
+                }
+            });
+        });
+    }
+
+    function mudarZoom(reverter = false) {
+        if (reverter) document.body.classList.remove('fonte-grande');
+        else document.body.classList.add('fonte-grande');
+    }
+
+    function toggleContraste() {
+        document.body.classList.toggle('alto-contraste');
+    }
+</script>
+
+</body>
+</html>

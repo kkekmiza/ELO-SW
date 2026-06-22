@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELO - Educação Inclusiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background: url("{{ url_for('static', filename='fundo.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .conteudo-esquerdo { max-width: 550px; }
+
+        .logo-elo {
+            font-size: 64px;
+            font-weight: 900;
+            color: #0278c7;
+            margin-bottom: 10px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .titulo-principal {
+            font-size: 42px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .descricao {
+            font-size: 18px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .menu-direito {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-direito h2 { font-size: 24px; font-weight: 700; margin-bottom: 5px; color: #0f172a; }
+        .menu-direito p { font-size: 14px; color: #64748b; margin-bottom: 15px; }
+
+        .btn-opcao {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-opcao:hover { background: #0284c7; transform: translateY(-2px); }
+        .btn-config { background: #0ea5e9; color: white; }
+        .btn-config:hover { background: #0284c7; }
+
+        /* =========================================
+           BARRA LATERAL DE ACESSIBILIDADE FLUTUANTE
+           ========================================= */
+        .barra-acessibilidade-lateral {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .btn-lateral {
+            width: 52px;
+            height: 52px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .btn-lateral:hover {
+            background: #0284c7;
+            transform: scale(1.08);
+        }
+
+        /* Ícone de meio círculo para contraste */
+        .icone-meio-circulo {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid currentColor;
+            border-radius: 50%;
+            background: linear-gradient(to right, transparent 50%, currentColor 50%);
+        }
+
+        /* MODAL DE ACESSIBILIDADE */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.ativo { opacity: 1; pointer-events: auto; }
+
+        .modal-acessibilidade {
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .btn-fechar-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .modal-acessibilidade h3 { font-size: 20px; margin-bottom: 20px; font-weight: 800; color: #0f172a; }
+
+        .modal-linha {
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .modal-linha label {
+            display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 12px;
+        }
+
+        /* SELETOR DE TAMANHO DE LETRA PREMIUM */
+        .grupo-botoes-zoom { 
+            display: flex; 
+            gap: 6px; 
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 14px;
+        }
+        
+        .btn-zoom {
+            flex: 1;
+            background: transparent;
+            color: #475569;
+            border: none;
+            padding: 12px 5px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #zoom-p { font-size: 12px; }
+        #zoom-m { font-size: 15px; }
+        #zoom-g { font-size: 20px; }
+
+        .btn-zoom:hover { background: rgba(255, 255, 255, 0.4); color: #0f172a; }
+        
+        .btn-zoom.selecionado { 
+            background: #0ea5e9; 
+            color: white !important; 
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+        }
+
+        .controle-switch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1; transition: .3s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px;
+            background-color: white; transition: .3s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #0ea5e9; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .btn-modal-confirmar {
+            width: 100%; background: #0ea5e9; color: white; border: none; padding: 14px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; cursor: pointer;
+            margin-top: 10px; transition: 0.2s;
+        }
+        .btn-modal-confirmar:hover { background: #0284c7; }
+
+        /* =========================================
+           1. MODO ESCURO (Conforto Visual)
+           ========================================= */
+        body.modo-escuro { background: #121212 !important; color: #e2e8f0 !important; }
+        body.modo-escuro .menu-direito, body.modo-escuro .modal-acessibilidade { 
+            background: #1e293b !important; color: #e2e8f0 !important; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        body.modo-escuro .titulo-principal, body.modo-escuro .descricao, 
+        body.modo-escuro .menu-direito h2, body.modo-escuro .menu-direito p, 
+        body.modo-escuro .modal-acessibilidade h3 { color: #f8fafc !important; }
+        body.modo-escuro .modal-linha, body.modo-escuro .controle-switch { background: #334155 !important; color: #f8fafc !important; }
+        body.modo-escuro .modal-linha label { color: #f8fafc !important; }
+        
+        body.modo-escuro .grupo-botoes-zoom { background: #0f172a; }
+        body.modo-escuro .btn-zoom { color: #94a3b8; }
+        body.modo-escuro .btn-zoom:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+        body.modo-escuro .btn-zoom.selecionado { background: #0ea5e9; color: white !important; }
+
+        /* =========================================
+           2. ALTO CONTRASTE (Preto e Amarelo)
+           ========================================= */
+        body.modo-alto-contraste { background: #000000 !important; }
+        body.modo-alto-contraste * { color: #FFFF00 !important; }
+        body.modo-alto-contraste .menu-direito, body.modo-alto-contraste .modal-acessibilidade { 
+            background: #000000 !important; border: 3px solid #FFFF00 !important; 
+        }
+        body.modo-alto-contraste .btn-opcao, body.modo-alto-contraste .btn-modal-confirmar { 
+            background: #000000 !important; border: 2px solid #FFFF00 !important; 
+        }
+        body.modo-alto-contraste .modal-linha, body.modo-alto-contraste .controle-switch { 
+            background: #000000 !important; border: 1px solid #FFFF00 !important; 
+        }
+        body.modo-alto-contraste .grupo-botoes-zoom { background: #000000 !important; border: 1px solid #FFFF00; }
+        body.modo-alto-contraste .btn-zoom { background: #000000 !important; color: #FFFF00 !important; }
+        body.modo-alto-contraste .btn-zoom.selecionado { 
+            background: #FFFF00 !important; color: #000000 !important; 
+        }
+        body.modo-alto-contraste .slider { background-color: #333 !important; border: 1px solid #FFFF00; }
+        body.modo-alto-contraste input:checked + .slider { background-color: #FFFF00 !important; }
+        body.modo-alto-contraste input:checked + .slider:before { background-color: #000000 !important; }
+        
+        /* Ajuste da barra lateral em Alto Contraste */
+        body.modo-alto-contraste .btn-lateral {
+            background: #000000 !important;
+            border: 2px solid #FFFF00 !important;
+            color: #FFFF00 !important;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="barra-acessibilidade-lateral">
+    <button class="btn-lateral" onclick="alterarZoomPasso('mais')" data-leitura="Aumentar tamanho do texto">A+</button>
+    <button class="btn-lateral" onclick="alterarZoomPasso('menos')" data-leitura="Diminuir tamanho do texto">A-</button>
+    <button class="btn-lateral" onclick="alternarContrasteAtalho()" data-leitura="Alternar alto contraste">
+        <div class="icone-meio-circulo"></div>
+    </button>
+    <button class="btn-lateral" onclick="abrirModal()" data-leitura="Abrir configurações de acessibilidade">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 2v6"></path></svg>
+    </button>
+    <button class="btn-lateral" onclick="alternarLeitorAtalho()" data-leitura="Alternar leitura por voz">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+    </button>
+</div>
+
+<div class="main-container">
+    <div class="conteudo-esquerdo">
+        <div class="logo-elo">ELO</div>
+        <h1 class="titulo-principal">Conectando pessoas.<br>Transformando vidas.</h1>
+        <p class="descricao">O ELO conecta pessoas e transforma vidas ao aproximar voluntários de quem busca apoio, promovendo inclusão e criando laços. Nós também impulsionamos o acesso à educação, oferecendo pontes para o conhecimento para jovens e adultos construírem um futuro com autonomia.</p>
+    </div>
+
+    <div class="menu-direito">
+        <h2>Bem-vindo! 💙</h2>
+        <p>Escolha uma opção para continuar.</p>
+        
+        <a href="/ajuda" class="btn-opcao">📝 Solicitar Ajuda</a>
+        <a href="/voluntario" class="btn-opcao">🤝 Quero ser Voluntário</a>
+        <button class="btn-opcao btn-config" onclick="abrirModal()"> Configurações de Acessibilidade</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalAcessibilidade">
+    <div class="modal-acessibilidade">
+        <button class="btn-fechar-modal" onclick="fecharModal()">voltar</button>
+        <h3>Personalize sua experiência</h3>
+        
+        <div class="modal-linha">
+            <label>Tamanho do Texto</label>
+            <div class="grupo-botoes-zoom">
+                <button class="btn-zoom" onclick="definirZoom(0.85)" id="zoom-p">A- Pequena</button>
+                <button class="btn-zoom selecionado" onclick="definirZoom(1.0)" id="zoom-m">A Média</button>
+                <button class="btn-zoom" onclick="definirZoom(1.3)" id="zoom-g">A+ Grande</button>
+            </div>
+        </div>
+
+        <div class="controle-switch">
+            <span>🌙 Modo Escuro</span>
+            <label class="switch">
+                <input type="checkbox" id="chk-escuro" onchange="atualizarTemas('escuro')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="controle-switch">
+            <span>🌗 Alto Contraste</span>
+            <label class="switch">
+                <input type="checkbox" id="chk-contraste" onchange="atualizarTemas('contraste')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="controle-switch" style="margin-bottom: 20px;">
+            <span>🔊 Leitura por Voz</span>
+            <label class="switch">
+                <input type="checkbox" id="chk-leitor" onchange="atualizarLeitor()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="btn-modal-confirmar" onclick="fecharModal()">Confirmar e Voltar</button>
+    </div>
+</div>
+
+<script>
+let tamanhosOriginais = new Map();
+
+function salvarFontes() {
+    document.querySelectorAll('h1, h2, h3, p, span, a, button, label, .logo-elo').forEach((el, i) => {
+        if(!el.id) el.id = "idx-txt-" + i;
+        tamanhosOriginais.set(el.id, parseFloat(window.getComputedStyle(el).fontSize));
+    });
+}
+
+function abrirModal() { document.getElementById('modalAcessibilidade').classList.add('ativo'); }
+function fecharModal() { document.getElementById('modalAcessibilidade').classList.remove('ativo'); }
+
+function definirZoom(mult) {
+    localStorage.setItem('elo-multiplicador', mult);
+    aplicarModificacoes();
+    
+    document.querySelectorAll('.btn-zoom').forEach(b => b.classList.remove('selecionado'));
+    if(mult === 0.85) document.getElementById('zoom-p').classList.add('selecionado');
+    else if(mult === 1.3) document.getElementById('zoom-g').classList.add('selecionado');
+    else document.getElementById('zoom-m').classList.add('selecionado');
+}
+
+/* Funções de Atalho da Barra Lateral */
+function alterarZoomPasso(direcao) {
+    let mult = parseFloat(localStorage.getItem('elo-multiplicador')) || 1.0;
+    if (direcao === 'mais') {
+        if (mult === 0.85) definirZoom(1.0);
+        else if (mult === 1.0) definirZoom(1.3);
+    } else {
+        if (mult === 1.3) definirZoom(1.0);
+        else if (mult === 1.0) definirZoom(0.85);
+    }
+}
+
+function alternarContrasteAtalho() {
+    let chkContraste = document.getElementById('chk-contraste');
+    chkContraste.checked = !chkContraste.checked;
+    atualizarTemas('contraste');
+}
+
+function alternarLeitorAtalho() {
+    let chkLeitor = document.getElementById('chk-leitor');
+    chkLeitor.checked = !chkLeitor.checked;
+    atualizarLeitor();
+}
+
+function atualizarTemas(origem) {
+    let chkEscuro = document.getElementById('chk-escuro');
+    let chkContraste = document.getElementById('chk-contraste');
+
+    if (origem === 'escuro' && chkEscuro.checked) chkContraste.checked = false;
+    if (origem === 'contraste' && chkContraste.checked) chkEscuro.checked = false;
+
+    if (chkContraste.checked) {
+        document.body.classList.add('modo-alto-contraste');
+        document.body.classList.remove('modo-escuro');
+    } else if (chkEscuro.checked) {
+        document.body.classList.add('modo-escuro');
+        document.body.classList.remove('modo-alto-contraste');
+    } else {
+        document.body.classList.remove('modo-alto-contraste');
+        document.body.classList.remove('modo-escuro');
+    }
+
+    localStorage.setItem('elo-escuro', chkEscuro.checked);
+    localStorage.setItem('elo-contraste', chkContraste.checked);
+}
+
+function atualizarLeitor() {
+    let chk = document.getElementById('chk-leitor').checked;
+    localStorage.setItem('elo-leitor', chk);
+    if(chk && "speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        let fala = new SpeechSynthesisUtterance("Leitor ativado");
+        fala.lang = "pt-BR";
+        speechSynthesis.speak(fala);
+    } else {
+        speechSynthesis.cancel();
+    }
+}
+
+function aplicarModificacoes() {
+    let mult = parseFloat(localStorage.getItem('elo-multiplicador')) || 1.0;
+    tamanhosOriginais.forEach((tam, id) => {
+        let el = document.getElementById(id);
+        if(el && !el.classList.contains('btn-lateral')) { 
+            el.style.fontSize = (tam * mult) + "px";
+        }
+    });
+}
+
+function configurarLeitorDeVoz() {
+    const elementos = document.querySelectorAll('h1, h2, h3, p, span, button, a, label, .logo-elo, .btn-lateral');
+    elementos.forEach(el => {
+        el.addEventListener('mouseenter', (e) => {
+            let leitorAtivo = localStorage.getItem('elo-leitor') === 'true';
+            if (!leitorAtivo) return;
+            
+            e.stopPropagation(); 
+
+            let texto = el.getAttribute('data-leitura') || el.innerText;
+            if (texto && texto.trim() !== "") {
+                speechSynthesis.cancel(); 
+                let fala = new SpeechSynthesisUtterance(texto.trim());
+                fala.lang = 'pt-BR';
+                fala.rate = 1.1;
+                speechSynthesis.speak(fala);
+            }
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    salvarFontes();
+    let escuro = localStorage.getItem('elo-escuro') === 'true';
+    let contraste = localStorage.getItem('elo-contraste') === 'true';
+    let leitor = localStorage.getItem('elo-leitor') === 'true';
+    let zoom = parseFloat(localStorage.getItem('elo-multiplicador')) || 1.0;
+    
+    document.getElementById('chk-escuro').checked = escuro;
+    document.getElementById('chk-contraste').checked = contraste;
+    document.getElementById('chk-leitor').checked = leitor;
+    
+    if (contraste) document.body.classList.add('modo-alto-contraste');
+    else if (escuro) document.body.classList.add('modo-escuro');
+    
+    definirZoom(zoom);
+    configurarLeitorDeVoz(); 
+});
+</script>
+<script src="{{ url_for('static', filename='acessibilidade.js') }}?v=1.5"></script>
+
+</body>
+</html>

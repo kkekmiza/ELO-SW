@@ -1,0 +1,423 @@
+html {
+    font-size: 16px;
+    transition: font-size 0.2s;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-image: url('fundo.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* DUAS COLUNAS DIRETAMENTE SOB O FUNDO */
+.interface-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1250px;
+    gap: 80px;
+    padding: 20px;
+}
+
+/* COLUNA DA ESQUERDA (TEXTOS AUMENTADOS) */
+.coluna-esquerda {
+    flex: 1.3;
+    text-align: left;
+    text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.8), 0px 0px 12px rgba(255, 255, 255, 0.6);
+}
+
+.logo {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #034d74;
+    margin-bottom: 5px;
+    display: inline-block;
+    letter-spacing: -1px;
+}
+
+h1 {
+    color: #1e272e;
+    font-size: 2.8rem;
+    margin: 0 0 15px 0;
+    font-weight: 900;
+}
+
+.subtitulo {
+    color: #2c3e50;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* BOTÃO ACESSIBILIDADE */
+.btn-config-acessibilidade {
+    background-color: #034d74;
+    color: white;
+    padding: 18px 36px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(3, 77, 116, 0.3);
+    transition: background 0.2s, transform 0.2s;
+    text-shadow: none;
+}
+
+.btn-config-acessibilidade:hover {
+    background-color: #023854;
+    transform: scale(1.03);
+}
+
+/* COLUNA DA DIREITA (BOTÕES) */
+.coluna-direita {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 380px;
+}
+
+/* CARDS CLEAN COM FUNDO BRANCO SÓLIDO */
+.card-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    border-radius: 22px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #ffffff;
+}
+
+.card-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-btn .icon { 
+    font-size: 1.9rem; 
+    margin-bottom: 4px; 
+}
+
+.card-btn .btn-titulo { 
+    font-size: 1.3rem; 
+    font-weight: 700; 
+}
+
+.card-btn .btn-subtitulo { 
+    font-size: 0.95rem; 
+    opacity: 0.85; 
+}
+
+/* PALETA DE BOTÕES CALIBRADA */
+.btn-ouvir { 
+    background-color: #fffdf3; 
+    color: #b76e00; 
+    border-color: #f1c40f; 
+}
+
+.btn-ajuda { 
+    background-color: #ffffff; 
+    color: #0066cc; 
+    border-color: #0066cc; 
+}
+.btn-ajuda:hover { 
+    background-color: #0066cc; 
+    color: white; 
+}
+
+.btn-voluntario { 
+    background-color: #ffffff; 
+    color: #00838f; 
+    border-color: #00838f; 
+}
+.btn-voluntario:hover { 
+    background-color: #00838f; 
+    color: white; 
+}
+
+.btn-solicitacoes { 
+    background-color: #ffffff; 
+    color: #034d74; 
+    border-color: #034d74; 
+}
+.btn-solicitacoes:hover { 
+    background-color: #034d74; 
+    color: white; 
+}
+
+/* JANELA MODAL FLUTUANTE DE ACESSIBILIDADE */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.painel-figma {
+    background-color: #f4f9f6;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 24px;
+    padding: 35px 25px 25px 25px;
+    box-sizing: border-box;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.instrucao-topo { font-size: 0.95rem; color: #7f8c8d; margin: 0 0 20px 0; text-align: left; }
+.card-config { background-color: #e3f0eb; border-radius: 16px; padding: 15px; margin-bottom: 15px; text-align: left; }
+.card-config-linha { background-color: #e3f0eb; border-radius: 16px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+.card-config-linha.complexo { display: flex; flex-direction: column; align-items: stretch; }
+.card-config-topo { display: flex; align-items: center; gap: 12px; }
+.card-config-topo h3 { margin: 0; font-size: 1.05rem; color: #2c3e50; font-weight: 700; }
+.status-config { margin: 2px 0 0 0; font-size: 0.85rem; color: #7f8c8d; }
+.icon-config { font-size: 1.4rem; color: #16a085; }
+.botoes-row { display: flex; gap: 10px; margin-top: 12px; }
+.btn-figma-action { flex: 1; background: white; border: 1px solid #bdc3c7; padding: 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 600; color: #2c3e50; }
+.btn-switch { background-color: white; border: 1px solid #bdc3c7; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; color: #2c3e50; }
+.btn-switch.ativo { background-color: #1abc9c; color: white; border-color: #1abc9c; }
+.teste-voz-wrapper { margin-top: 15px; border-top: 1px dashed #bdc3c7; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+.teste-voz-wrapper p { margin: 0; font-size: 0.85rem; color: #7f8c8d; }
+.btn-testar-voz { background-color: #1abc9c; color: white; border: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.rodape-painel { font-size: 0.9rem; color: #95a5a6; margin: 15px 0 0 0; font-weight: 600; text-align: left; }
+
+/* MENU LATERAL DE ACESSIBILIDADE RÁPIDA */
+.menu-acessibilidade { 
+    position: fixed; 
+    right: 20px; 
+    top: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+    z-index: 999;
+}
+.btn-menu { 
+    background-color: #034d74; 
+    color: white; 
+    border: none; 
+    width: 42px;
+    height: 42px;
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    transition: 0.2s;
+}
+.btn-menu:hover { background-color: #023854; transform: scale(1.05); }
+.btn-menu.ativo { background-color: #16a085; }
+
+/* RESPONSIVIDADE INTERFACE PADRÃO */
+@media (max-width: 850px) {
+    .interface-wrapper { flex-direction: column; gap: 40px; padding: 40px 20px; }
+    .coluna-esquerda { text-align: center; }
+}
+
+/* ===========================
+   PÁGINA INICIAL (HOME)
+=========================== */
+
+.container-home {
+    width: 90%;
+    max-width: 1250px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 90px;
+}
+
+.painel-esquerdo {
+    flex: 1.2;
+}
+
+.painel-esquerdo .logo {
+    font-size: 82px;
+    font-weight: 900;
+    color: #034d74;
+    margin-bottom: 10px;
+}
+
+.painel-esquerdo h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    color: #17324d;
+    margin-bottom: 20px;
+}
+
+.painel-esquerdo p {
+    font-size: 22px;
+    color: #444;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.painel-direito {
+    width: 420px;
+}
+
+.card-menu {
+    background: rgba(255,255,255,.96);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-menu h2 {
+    margin-top: 0;
+    font-size: 34px;
+    color: #034d74;
+    text-align: center;
+}
+
+.card-menu p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.botao-menu {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: #0b6fa4;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    transition: .25s;
+}
+
+.botao-menu:hover {
+    background: #09567d;
+    transform: translateY(-3px);
+}
+
+.botao-acessibilidade {
+    background: #16a085;
+}
+
+.botao-acessibilidade:hover {
+    background: #12806d;
+}
+
+/* RESPONSIVIDADE HOME */
+@media (max-width: 900px) {
+    .container-home {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    .painel-direito {
+        width: 100%;
+        max-width: 420px;
+    }
+    .painel-esquerdo h1 { font-size: 42px; }
+    .painel-esquerdo p { font-size: 19px; }
+    .painel-esquerdo .logo { font-size: 70px; }
+}
+
+/* ==================================================
+   ALTO CONTRASTE BLINDADO (ABRANGE TODAS AS PÁGINAS)
+===================================================== */
+body.alto-contraste { 
+    background: #000000 !important; 
+    background-image: none !important; 
+    color: #ffff00 !important; 
+}
+
+body.alto-contraste .interface-wrapper,
+body.alto-contraste .container-home { 
+    border: none !important; 
+}
+
+/* Modifica os painéis e cartões brancos */
+body.alto-contraste .painel-figma,
+body.alto-contraste .card-menu,
+body.alto-contraste .card-config,
+body.alto-contraste .card-config-linha { 
+    background: #000000 !important; 
+    border: 2px solid #ffff00 !important; 
+    color: #ffff00 !important; 
+    box-shadow: none !important;
+}
+
+/* Modifica todos os botões e links clicáveis */
+body.alto-contraste button, 
+body.alto-contraste .card-btn, 
+body.alto-contraste .botao-menu,
+body.alto-contraste .btn-config-acessibilidade,
+body.alto-contraste .btn-menu,
+body.alto-contraste .fechar-modal,
+body.alto-contraste a { 
+    background: #000000 !important; 
+    color: #ffff00 !important; 
+    border: 2px solid #ffff00 !important; 
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Garante a cor amarela pura em textos de todos os níveis */
+body.alto-contraste h1, 
+body.alto-contraste h2, 
+body.alto-contraste h3, 
+body.alto-contraste p, 
+body.alto-contraste span, 
+body.alto-contraste label,
+body.alto-contraste .logo, 
+body.alto-contraste .subtitulo,
+body.alto-contraste .instrucao-topo,
+body.alto-contraste .status-config,
+body.alto-contraste .rodape-painel,
+body.alto-contraste .coluna-esquerda,
+body.alto-contraste .btn-titulo,
+body.alto-contraste .btn-subtitulo,
+body.alto-contraste .icon { 
+    color: #ffff00 !important; 
+    text-shadow: none !important; 
+}
